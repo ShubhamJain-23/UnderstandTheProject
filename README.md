@@ -1,42 +1,42 @@
-# Project Interview Coach (`project-interview-coach` v1.0.0)
+# Project Interview Coach (`project-interview-coach` v1.0.1)
 
-A practical AI skill that teaches students their **own coding project from the actual code**, verifies every resume claim against reality, and then runs a live mock interview—designed specifically so students don't memorize surface answers and fail at the first follow-up.
+I built this skill so I genuinely understand my **own coding project from the actual code**, catch any resume claims my code doesn't back up, and drill through a realistic mock interview—instead of memorizing surface answers and failing at the first follow-up.
 
-> **Core design:** `Scan real code → Teach → Student explains back (loop on gaps) → Interview (0–3) → Prove it → Report`
+> **Core design:** `Scan real code → Teach me → I explain back (loop on gaps) → Interview (0–3) → Prove it → Report`
 
 ---
 
-## Why This Exists
+## Why I Built This
 
-When students build projects with AI tools (Claude, Cursor, Copilot, ChatGPT, Antigravity) or follow tutorials, a Q&A bot that just *writes* interview answers causes them to memorize buzzwords. The moment an interviewer asks *"Show me where that happens"* or *"What breaks if I delete this function?"*, the memorized answer collapses.
+When I build projects with AI tools (Claude, Cursor, Copilot, ChatGPT, Antigravity) or follow tutorials, an assistant that just *writes* interview answers causes me to memorize buzzwords. The moment an interviewer asks *"Show me where that happens"* or *"What breaks if I delete this function?"*, the memorized answer falls apart.
 
-`project-interview-coach` enforces five strict rules:
-1. **Ground everything in the code.** Cite real `file:line` paths and symbol names read directly from the repo. Never invent features; if a resume bullet says `"JWT authentication"` or `"40% faster"` and the code lacks it or has no measurement, report the discrepancy explicitly.
-2. **Teach in small steps.** Explain one concept in plain language, trace/show the real snippet, and make the student restate it before moving on.
-3. **Attempt before answer.** Wait for the student's answer first, then give feedback, score, and a grounded model answer. Ask one interview question at a time.
-4. **Score each answer from 0 to 3:**
-   - `0` — **Can't answer** (blank, wrong guess, or contradicts the code)
+`project-interview-coach` enforces five strict rules on every session:
+1. **Ground everything in my code.** Cite real `file:line` paths and symbol names read directly from my repo. Never invent features; if my resume bullet says `"JWT authentication"` or `"40% faster"` and my code lacks it or has no measurement, call out the mismatch directly.
+2. **Teach me in small steps.** Explain one concept in plain language, trace/show the real snippet, and make me restate it before moving on.
+3. **Let me attempt before answering.** Wait for my answer first, then give feedback, a score, and a grounded model answer. Ask me one interview question at a time.
+4. **Score each of my answers from 0 to 3:**
+   - `0` — **Can't answer** (blank, wrong guess, or contradicts my code)
    - `1` — **Recites** (repeats buzzwords or coach phrasing without mechanism)
-   - `2` — **Explains** (own words tied to real files, functions, and data flow)
+   - `2` — **Explains** (my own words tied to real files, functions, and data flow)
    - `3` — **Can defend and modify** (justifies trade-offs, traces failure modes, predicts changes)
-5. **Stay honest about authorship.** Help students articulate accurately what they designed/wrote vs what AI generated and how they verified or changed it.
+5. **Keep my authorship honest.** Help me explain clearly what I designed/wrote vs what AI generated and how I verified or changed it.
 
 ---
 
 ## The 6-Stage Learning Flow
 
 ```text
-Project code + resume bullet (+ optional progress.md)
+My project code + resume bullet (+ optional progress.md)
         ↓
-0. Scan       → map_project.py + manual code read → project-map.md + Resume Claim Audit
+0. Scan       → map_project.py + real code read → project-map.md + Resume Claim Audit
 1. Teach      → big picture → one feature end to end → code zoom-in → design choices
-2. Teach-back → student explains in own words; diagnose gaps (loop back to 1 on gaps)
+2. Teach-back → I explain in my own words; catch my gaps (loop back to 1 on gaps)
 3. Interview  → one question at a time + adaptive cross-questions + 0–3 scoring
 4. Prove it   → fix a real/planted bug or trace a small feature change
-5. Report     → verified vs mismatched claims, weak spots, honest authorship script, progress.md
+5. Report     → verified vs mismatched claims, weak spots, honest authorship notes, progress.md
 ```
 
-The student can **interrupt with a question at any stage**; the coach pauses, answers using the project's actual code, and resumes right where they stopped.
+I can **interrupt with a question at any stage**; the coach pauses, answers using my actual code, and picks back up right where we stopped.
 
 ---
 
@@ -48,7 +48,7 @@ UnderstandTheProject/
 │   ├── SKILL.md                     # Flow, core rules, environment modes, file-loading map
 │   ├── references/
 │   │   ├── analysis.md              # Stage 0 codebase reading order & claim verification
-│   │   ├── teaching.md              # Stages 1–2 teach / teach-back loop & interruption rules
+│   │   ├── teaching.md              # Stages 1–2 teach / explain-back loop & interruptions
 │   │   ├── interview.md             # Stages 3–5 interview flow, 0–3 rubric, prove-it & report
 │   │   └── question-bank.md         # Core questions + 19 targeted probes across 5 categories
 │   ├── scripts/
@@ -75,12 +75,12 @@ UnderstandTheProject/
 
 ## Quick Start
 
-### Option A — Use with AI Coding Agents (Claude Code, Antigravity, Cursor, Windsurf, Codex CLI)
+### Option A — Use with My AI Coding Agents (Claude Code, Antigravity, Cursor, Windsurf, Codex CLI)
 
-Tell your coding agent:
-> *"Follow [`INSTALL_FOR_AGENTS.md`](./INSTALL_FOR_AGENTS.md) from `https://github.com/ShubhamJain-23/UnderstandTheProject` to install and verify `project-interview-coach`."*
+Tell my coding agent:
+> *"Follow [`INSTALL_FOR_AGENTS.md`](./INSTALL_FOR_AGENTS.md) from `https://github.com/ShubhamJain-23/UnderstandTheProject` to install and verify `project-interview-coach` for me."*
 
-Or install manually by copying `project-interview-coach/` into your agent's skills folder:
+Or install manually by copying `project-interview-coach/` into my agent's skills folder:
 
 | Agent | Global Skill Path | Project-Local Path |
 | --- | --- | --- |
@@ -90,10 +90,10 @@ Or install manually by copying `project-interview-coach/` into your agent's skil
 | **Windsurf** | `~/.codeium/windsurf/skills/project-interview-coach` | `.windsurf/skills/project-interview-coach` |
 | **OpenAI Codex CLI** | `~/.codex/skills/project-interview-coach` | `.codex/skills/project-interview-coach` |
 
-Once installed, open your project folder and ask:
-> *"Use `project-interview-coach` on this repo. Here are my resume bullets: [paste bullets]. Coach me from scan to mock interview."*
+Once installed, I open my project folder and prompt:
+> *"Use `project-interview-coach` on this repo. Here are my resume bullets: [paste bullets]. Scan my code and coach me through to a mock interview."*
 
-Progress is saved locally in `.project-coach/progress.md` (gitignored) so future sessions pick up right from your weak spots.
+My progress is saved locally in `.project-coach/progress.md` (gitignored) so future sessions resume right from my weak spots.
 
 ---
 
@@ -101,19 +101,19 @@ Progress is saved locally in `.project-coach/progress.md` (gitignored) so future
 
 1. Upload [`project-interview-coach.skill`](./project-interview-coach.skill) in **claude.ai → Settings → Capabilities / Skills**.
 2. Start a chat and upload:
-   - A `.zip` of your project folder (skipping `node_modules/` / `.venv/` keeps uploads tiny; `map_project.py` also skips them automatically).
-   - Your resume bullets (and `progress.md` if continuing from an earlier session).
-3. At Stage 5 (or whenever you pause), download the generated `progress.md` and re-upload it with your `.zip` next session.
+   - A `.zip` of my project folder (skipping `node_modules/` / `.venv/` keeps uploads tiny; `map_project.py` also skips them automatically).
+   - My resume bullets (and `progress.md` if I am continuing from an earlier session).
+3. At Stage 5 (or whenever I pause), download the generated `progress.md` and re-upload it with my `.zip` next session.
 
 ---
 
 ## Direct Scanner Usage (`map_project.py`)
 
-`map_project.py` requires only the Python standard library (Python 3.9+) and accepts either a **folder path** or a **`.zip` file**:
+`map_project.py` uses only the Python standard library (Python 3.9+) and accepts either a **folder path** or a **`.zip` file**:
 
 ```bash
 # Scan a local project folder as Markdown
-python project-interview-coach/scripts/map_project.py /path/to/your/project --format markdown
+python project-interview-coach/scripts/map_project.py /path/to/my/project --format markdown
 
 # Scan an uploaded zip archive as JSON
 python project-interview-coach/scripts/map_project.py /path/to/project.zip --format json
@@ -132,7 +132,7 @@ What `map_project.py` extracts safely (without ever reading `.env`, `*.pem`, `*.
 
 ## Verification & Automated Tests
 
-Run the built-in eval suite against all three test fixtures (self-written small CLI, mostly AI-generated Express API, and mismatched-resume FastAPI app) plus `.skill` packaging and Zip-Slip security tests:
+Run my built-in eval suite against all three test fixtures (small self-written CLI, mostly AI-generated Express API, and mismatched-resume FastAPI app) plus `.skill` packaging and Zip-Slip security checks:
 
 ```bash
 python evals/run_evals.py

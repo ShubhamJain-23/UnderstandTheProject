@@ -1,6 +1,6 @@
 # Project Interview Question Bank
 
-Always adapt placeholders (`this function`, `this form`, `this endpoint`) to real files, functions, and flows from `project-map.md`. Inspect the referenced code *before* asking so you can evaluate the student's answer against reality.
+Always adapt placeholders (`this function`, `this form`, `this endpoint`) to real files, functions, and flows from `project-map.md`. Inspect my referenced code *before* asking so you can evaluate my answer against reality.
 
 ---
 
@@ -20,7 +20,7 @@ Always adapt placeholders (`this function`, `this form`, `this endpoint`) to rea
 
 ### Resume Claim Verification
 4. **Your resume/description mentions `[claim]`. Where in the code is that implemented, and how does it work?**
-   - *Code check*: Compare against Stage 0 Claim Audit (`Verified` / `Partial` / `Missing` / `Unmeasured`).
+   - *Code check*: Compare against my Stage 0 Claim Audit (`Verified` / `Partial` / `Missing` / `Unmeasured`).
    - *Cross-question*: If `Partial` or `Missing`: `"Looking at [file], that piece isn't wired up yet — how would you answer if an interviewer asks to see it?"`
 
 ### Error Handling & Testing
@@ -36,7 +36,7 @@ Always adapt placeholders (`this function`, `this form`, `this endpoint`) to rea
 - **Which AI tools did you use, and for which parts?**
   - *Code check*: Spot boilerplate scaffolds, mixed coding styles, or complex helper modules vs simple routes.
   - *Cross-question*: `"Show me one file you wrote mostly yourself and one file AI helped most on — how can you tell?"`
-  - *Honesty check*: Never coach the student to deny AI use; coach them to explain *how* they directed, reviewed, and modified it.
+  - *Honesty check*: Never tell me to deny AI use; help me explain *how* I directed, reviewed, and modified it.
 - **Tell me about a time the AI gave you wrong code. How did you notice?**
   - *Code check*: Look for leftover bug fixes, comments, workarounds, or edge cases that fail if untested.
   - *Cross-question*: `"What symptom did you see first, and what did you change to fix it?"`
@@ -49,20 +49,20 @@ Always adapt placeholders (`this function`, `this form`, `this endpoint`) to rea
 
 ### 2. Code-Level Probing
 - **Trace one button click from the screen to the database and back.** *(Non-web adaptation: trace one CLI command / API request from input to storage and back.)*
-  - *Code check*: Read the full vertical slice (`UI handler -> API route -> service/validation -> DB query -> response -> UI render`) before asking.
+  - *Code check*: Read the full vertical slice (`UI handler -> API route -> service/validation -> DB query -> response -> UI render`) before asking me.
   - *Cross-question*: `"What exact HTTP method/route or function call happens in the middle, and what shape is the response?"`
 - **What breaks if I delete this function?** *(Point to a real function `fn()` in `file:line`.)*
-  - *Code check*: Grep/check all callers of `fn()` and any side effects. (Also great to pick a dead/unused function if one exists to see if they even know it's unused!)
+  - *Code check*: Grep/check all callers of `fn()` and any side effects. (Also great to pick a dead/unused function if one exists to see if I even know it's unused.)
   - *Cross-question*: `"Which user flow fails first, and what error appears?"`
 - **Which part of your code are you least happy with?**
   - *Code check*: Long functions, duplicated handlers, hardcoded config, silent error blocks, missing tests.
   - *Cross-question*: `"How would you refactor [specific file/function] if you had two hours?"`
 - **Where is the same logic repeated?**
-  - *Code check*: Identify 2 real files/blocks in the repo that duplicate validation, formatting, auth checks, or fetch calls.
+  - *Code check*: Identify 2 real files/blocks in my repo that duplicate validation, formatting, auth checks, or fetch calls.
   - *Cross-question*: `"If the rule changes tomorrow, how many places would you have to update — and how would you extract one helper?"`
 
 ### 3. Debugging and Change
-- **A user says login works on your laptop but not on the live site. Where do you look first?** *(Adapt to core user flow if app has no login.)*
+- **A user says login works on your laptop but not on the live site. Where do you look first?** *(Adapt to core app flow if my project has no login.)*
   - *Code check*: Check CORS origins, cookie `Secure`/`SameSite`, env vars, localhost URLs hardcoded in client code, DB connection strings, HTTPS/proxy headers.
   - *Cross-question*: `"In your actual config ([file]), which exact setting or URL would fail in production?"`
 - **This page takes 10 seconds to load. How do you find the cause?** *(Adapt to slow command/endpoint for non-UI projects.)*
@@ -83,13 +83,13 @@ Always adapt placeholders (`this function`, `this form`, `this endpoint`) to rea
   - *Code check*: Check button disabled/loading state on frontend, idempotency keys, DB unique constraints, or duplicate row creation on backend.
   - *Cross-question*: `"In [UI/route file], what prevents two identical rows or charges from being created?"`
 - **What happens if a third-party API is slow or down?** *(Adapt to DB/filesystem/external service failure if no third-party API.)*
-  - *Code check*: Check `timeout=` arguments on `requests`/`fetch`, `try/catch` handling, fallback responses, and user-facing error states.
-  - *Cross-question*: `"In [file:line], is there a timeout on that call? What status code or UI state does the user see if it hangs for 30 seconds?"`
+  - *Code check*: Check `timeout=` arguments on `requests`/`fetch`, `try/catch` handling, fallback responses, and error states.
+  - *Cross-question*: `"In [file:line], is there a timeout on that call? What status code or UI state appears if it hangs for 30 seconds?"`
 
 ### 5. Ownership and Judgement
 - **What did you deliberately leave out, and why?**
   - *Code check*: Look at `TODO`s, README "Future work", or obvious missing features (pagination, email reset, roles) to distinguish deliberate scope cuts from forgotten gaps.
-  - *Cross-question*: `"If you had one extra week, which omitted feature matters most for a real user?"`
+  - *Cross-question*: `"If you had one extra week, which omitted feature matters most?"`
 - **Has a real person used it? What did they say?**
   - *Code check*: Look for real usage clues (seed data vs real UX edge-case handling, feedback fixes, docs).
   - *Cross-question*: `"What surprised you when someone else tried it—or if nobody has yet, what is the first friction point a stranger would hit?"`
@@ -97,5 +97,5 @@ Always adapt placeholders (`this function`, `this form`, `this endpoint`) to rea
   - *Code check*: Check Stage 0 `Unmeasured` claims (`"faster"`, `"95% accuracy"`, `"reduced latency"`). Look for benchmark scripts, timing logs, or eval datasets.
   - *Cross-question*: `"Without a benchmark script in the repo, what exact honest wording should replace that bullet—or how would you measure it in 30 minutes?"`
 - **What is one thing you don't understand fully yet?**
-  - *Code check*: Pick a tricky area (async concurrency, ORM lazy loading, JWT refresh, React re-renders, webpack/build config) the student seemed shaky on during Stages 1–3.
+  - *Code check*: Pick a tricky area (async concurrency, ORM lazy loading, JWT refresh, React re-renders, webpack/build config) I seemed shaky on during Stages 1–3.
   - *Cross-question*: `"Great—let's zoom into [file:line] for two minutes so that's one less blind spot."`

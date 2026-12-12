@@ -1,6 +1,6 @@
 # Project Map: `<project-name>`
 
-> Ground every entry in files and symbols actually read. Mark unverified claims explicitly; never infer unimplemented features from README text or installed dependencies.
+> Every entry below comes from files and symbols directly read in my repo. Unverified claims are marked explicitly; never infer unimplemented features from README text or installed dependencies.
 
 - **Scan Date**: `YYYY-MM-DD`
 - **Source**: `<local folder path or uploaded zip filename>`
@@ -14,11 +14,11 @@
 | --- | --- | --- | --- |
 | `<path/to/file>` | `<what this file actually does>` | `<func(), Class>` | `Yes / Partial` |
 
-## 2. Resume & Claim Verification
+## 2. My Resume & Claim Verification
 
-| Resume Bullet / Student Claim | Status | Code Evidence (`file:line` or Gap Found) | Honest Reframing for Interviews |
+| Resume Bullet / Claim | Status | Code Evidence (`file:line` or Gap Found) | Honest Reframing for Interviews |
 | --- | --- | --- | --- |
-| `<e.g., "Implemented JWT auth">` | `Verified \| Partial \| Missing \| Unmeasured` | `<e.g., No JWT library or auth middleware found; /api/tasks accepts user_id in body>` | `<how to state truthfully, or what to build before claiming>` |
+| `<e.g., "Implemented JWT auth">` | `Verified \| Partial \| Missing \| Unmeasured` | `<e.g., No JWT library or auth middleware found; /api/tasks accepts user_id in body>` | `<how I state this truthfully, or what I should build before claiming it>` |
 
 ## 3. Core End-to-End Flows (Vertical Slices)
 
@@ -33,6 +33,6 @@
 
 ## 5. Code Reality Notes (Teaching & Interview Hooks)
 
-- **Strengths / Clean Choices**: `<real design choices worth defending>`
+- **Strengths / Clean Choices**: `<real design choices I can defend>`
 - **AI-Scaffold Clues / Technical Debt**: `<duplicated logic, unused deps, silent catches, missing auth/validation, double-submit risk — cite file:line>`
 - **Test & Measurement Reality**: `<real test coverage vs stubs/none, presence or absence of benchmarks>`

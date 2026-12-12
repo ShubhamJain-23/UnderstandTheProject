@@ -1,14 +1,14 @@
 # Agent Instructions: Install `project-interview-coach` Skill
 
-> **How to use this file:** Give this Markdown file (or paste its URL/contents) to any AI coding agent (Claude Code, Antigravity, Cursor, Windsurf, OpenAI Codex CLI). The agent can follow these steps to install and verify `project-interview-coach` automatically.
+> **How I use this file:** Give this Markdown file (or paste its URL/contents) to my AI coding agent (Claude Code, Antigravity, Cursor, Windsurf, OpenAI Codex CLI) so it installs and verifies `project-interview-coach` for me automatically.
 
 ---
 
-## Instructions for the AI Agent
+## Instructions for My Coding Agent
 
-Your task is to install the **`project-interview-coach`** skill from `https://github.com/ShubhamJain-23/UnderstandTheProject.git` into the user's coding-agent skills directory and verify that its project mapper script and test suite pass.
+Install the **`project-interview-coach`** skill from `https://github.com/ShubhamJain-23/UnderstandTheProject.git` into my coding-agent skills directory and verify that my project mapper script and eval suite pass.
 
-### Step 1 — Clone the Repository to a Temporary Directory
+### Step 1 — Clone My Repository to a Temporary Directory
 
 **Linux / macOS:**
 ```bash
@@ -22,9 +22,9 @@ git clone --depth 1 https://github.com/ShubhamJain-23/UnderstandTheProject.git "
 
 ---
 
-### Step 2 — Detect Your Agent Environment & Copy the Skill
+### Step 2 — Detect My Agent Environment & Copy the Skill
 
-Identify which coding agent you are running inside and copy `project-interview-coach/` to the matching skill path (prefer the **global** skills folder unless the user asks for project-local only):
+Detect which coding agent I am running inside and copy `project-interview-coach/` to the matching skill path (prefer my **global** skills folder unless I ask for project-local only):
 
 | Agent | Global Skill Path | Project-Local Path |
 | --- | --- | --- |
@@ -52,13 +52,13 @@ if (Test-Path $SkillDest) { Remove-Item -Recurse -Force $SkillDest }
 Copy-Item -Recurse "$env:TEMP\UnderstandTheProject\project-interview-coach" $SkillDest
 ```
 
-*(If running in Cursor or Windsurf without automatic skill directory discovery, also add a workspace rule pointing to `$SKILL_DEST/SKILL.md`.)*
+*(If I am using Cursor or Windsurf without automatic skill directory discovery, add a workspace rule pointing to `$SKILL_DEST/SKILL.md`.)*
 
 ---
 
-### Step 3 — Verify Installation & Run the Eval Suite
+### Step 3 — Verify Installation & Run My Eval Suite
 
-Confirm Python 3.9+ is installed, run the repository test suite from the temporary clone, and smoke-test the installed `map_project.py`:
+Confirm Python 3.9+ is installed, run the repository eval suite from the temporary clone, and smoke-test the installed `map_project.py`:
 
 **Linux / macOS:**
 ```bash
@@ -81,23 +81,23 @@ ALL_PROJECT_INTERVIEW_COACH_EVALS_PASSED
 
 ---
 
-### Step 4 — Optional: Add `.project-coach/` to Workspace `.gitignore`
+### Step 4 — Optional: Add `.project-coach/` to My Workspace `.gitignore`
 
-When coaching a student inside a git repository, `project-interview-coach` stores `project-map.md` and `progress.md` in `.project-coach/`. Remind the user (or append `.project-coach/` to `.gitignore` with their consent) so personal interview scores are never accidentally committed.
+When I run this skill inside my git repository, `project-interview-coach` stores `project-map.md` and `progress.md` in `.project-coach/`. Remind me (or append `.project-coach/` to `.gitignore` with my approval) so my personal interview scores stay out of git commits.
 
 ---
 
-### Step 5 — Clean Up & Report
+### Step 5 — Clean Up & Report Back to Me
 
-Remove the temporary clone (`/tmp/UnderstandTheProject` or `$env:TEMP\UnderstandTheProject`) and tell the user:
-1. Exact path where `project-interview-coach` was installed.
-2. Output of `evals/run_evals.py`.
-3. Sample prompt they can run immediately inside any project directory.
+Remove the temporary clone (`/tmp/UnderstandTheProject` or `$env:TEMP\UnderstandTheProject`) and report:
+1. The exact path where you installed `project-interview-coach`.
+2. The result of `evals/run_evals.py`.
+3. A sample prompt I can run immediately inside any project directory.
 
 ---
 
 ## Installing in `claude.ai` (No CLI Required)
 
-1. Download [`project-interview-coach.skill`](./project-interview-coach.skill) from the repository.
+1. Download [`project-interview-coach.skill`](./project-interview-coach.skill) from my repository.
 2. In `claude.ai`, open **Settings → Capabilities / Skills** and upload `project-interview-coach.skill`.
-3. Enable the skill, upload a `.zip` of your project + resume bullets in a new chat, and download the updated `progress.md` at the end of each session.
+3. Enable the skill, upload a `.zip` of my project + resume bullets in a new chat, and download my updated `progress.md` at the end of each session.

@@ -70,7 +70,7 @@ def test_skill_structure_and_content() -> None:
     skill_text = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
     assert "name: project-interview-coach" in skill_text
     assert (
-        "description: Teaches students their own coding project from the actual code, then runs a mock interview on it."
+        "description: Teaches me my own coding project from the actual code, then runs a mock interview on it."
         in skill_text
     )
     assert "claude.ai" in skill_text and "progress.md" in skill_text
@@ -136,7 +136,7 @@ def test_zip_mode_and_zip_slip_guard() -> None:
     src = FIXTURES_DIR / "01-self-written-small"
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
-        valid_zip = tmp_dir / "student_upload.zip"
+        valid_zip = tmp_dir / "project_upload.zip"
         with zipfile.ZipFile(valid_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
             for item in src.rglob("*"):
                 if item.is_file():

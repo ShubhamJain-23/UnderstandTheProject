@@ -3,6 +3,10 @@
 All notable changes to `project-interview-coach` are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) with [`VERSION`](./VERSION) as the single source of truth.
 
+## [1.0.1] - 2026-12-12
+### Changed
+- Rewrote skill instructions, templates, and documentation in 1st-person perspective across the repository.
+
 ## [1.0.0] - 2026-12-12
 ### Added
 - Initial release of `project-interview-coach` (`SKILL.md`, `references/`, `scripts/map_project.py`, `assets/`).
