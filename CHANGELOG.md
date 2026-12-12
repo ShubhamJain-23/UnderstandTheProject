@@ -3,6 +3,10 @@
 All notable changes to `project-interview-coach` are documented in this file.
 Versioning follows [Semantic Versioning](https://semver.org/) with [`VERSION`](./VERSION) as the single source of truth.
 
+## [1.0.2] - 2026-12-12
+### Changed
+- Updated skill instructions, templates, and documentation to consistent 3rd-person POV.
+
 ## [1.0.1] - 2026-12-12
 ### Changed
 - Rewrote skill instructions, templates, and documentation in 1st-person perspective across the repository.
